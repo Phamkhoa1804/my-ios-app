@@ -1,0 +1,28 @@
+name: Build Unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build unsigned IPA
+        run: npm run ios:build:unsigned
+
+      - name: Upload unsigned IPA and archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: MangCapLab-unsigned
+          path: |
+            build/ios-unsigned-*/MangCapLab-unsigned.ipa
+            build/ios-unsigned-*/*.xcarchive
+          if-no-files-found: error
