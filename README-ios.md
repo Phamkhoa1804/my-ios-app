@@ -4,9 +4,9 @@ The web calculator is wrapped with Capacitor. Its app ID is `com.mangcapcuting.l
 
 ## Build on GitHub Actions (Windows-friendly)
 
-The repository includes a manual GitHub Actions workflow that builds on a GitHub-hosted Mac without signing:
+The repository includes a GitHub Actions workflow that builds on a GitHub-hosted Mac without signing whenever changes are pushed to `main`. It can also be started manually:
 
-1. Push this project to a **private** GitHub repository.
+1. Push this project to a GitHub repository. Use a private repository unless you intend to publish the app's source.
 2. In GitHub, open **Actions → Build Unsigned iOS IPA → Run workflow**.
 3. When the run completes, download the `MangCapLab-unsigned` artifact. It contains the `.ipa` and `.xcarchive`.
 
