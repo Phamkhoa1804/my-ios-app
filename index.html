@@ -1280,21 +1280,58 @@ function drawScene(p, g, model) {
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e); } });
   });
 
-  svg.onwheel = e => { e.preventDefault(); closeInline2dEditor(); state.zoom2d = clamp(state.zoom2d * (e.deltaY < 0 ? 1.12 : 0.89), 0.5, 2.8); drawScene(p, g, model); };
+  svg.onwheel = e => { e.preventDefault(); closeInline2dEditor(); state.zoom2d = clamp(state.zoom2d * (e.deltaY < 0 ? 1.12 : 0.89), 0.5, 3.0); drawScene(p, g, model); };
   svg.onpointerdown = e => {
     if (e.target.closest('.dim-edit,.angle-edit,.offset-edit')) return;
     closeInline2dEditor();
+    state.ptrs2d = state.ptrs2d || {};
+    state.ptrs2d[e.pointerId] = { x: e.clientX, y: e.clientY };
     svg.setPointerCapture(e.pointerId);
-    state.drag2d = { x: e.clientX, y: e.clientY, px: state.pan2dX, py: state.pan2dY };
+    const pts = Object.values(state.ptrs2d);
+    if (pts.length === 1) {
+      // 1 finger / mouse: pan only (no rotation on 2D view)
+      state.drag2d = { x: e.clientX, y: e.clientY, px: state.pan2dX, py: state.pan2dY };
+      state.pinch2d = null;
+    } else if (pts.length >= 2) {
+      // 2 fingers: pinch zoom + smooth pan
+      const mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
+      const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      state.pinch2d = { d: Math.max(1, d), mx, my, z: state.zoom2d, px: state.pan2dX, py: state.pan2dY };
+      state.drag2d = null;
+    }
   };
   svg.onpointermove = e => {
-    if (!state.drag2d) return;
+    if (!state.ptrs2d?.[e.pointerId]) return;
+    state.ptrs2d[e.pointerId] = { x: e.clientX, y: e.clientY };
+    const pts = Object.values(state.ptrs2d);
     const r = svg.getBoundingClientRect();
-    state.pan2dX = state.drag2d.px + (e.clientX - state.drag2d.x) * vw / Math.max(1, r.width);
-    state.pan2dY = state.drag2d.py + (e.clientY - state.drag2d.y) * vh / Math.max(1, r.height);
-    drawScene(p, g, model);
+    const rxScale = vw / Math.max(1, r.width);
+    const ryScale = vh / Math.max(1, r.height);
+    if (pts.length >= 2 && state.pinch2d) {
+      const mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
+      const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      state.zoom2d = clamp(state.pinch2d.z * d / state.pinch2d.d, 0.5, 3.0);
+      state.pan2dX = state.pinch2d.px + (mx - state.pinch2d.mx) * rxScale;
+      state.pan2dY = state.pinch2d.py + (my - state.pinch2d.my) * ryScale;
+      drawScene(p, g, model);
+    } else if (state.drag2d) {
+      state.pan2dX = state.drag2d.px + (e.clientX - state.drag2d.x) * rxScale;
+      state.pan2dY = state.drag2d.py + (e.clientY - state.drag2d.y) * ryScale;
+      drawScene(p, g, model);
+    }
   };
-  svg.onpointerup = svg.onpointercancel = () => { state.drag2d = null; };
+  const end2dPtr = e => {
+    if (state.ptrs2d) delete state.ptrs2d[e.pointerId];
+    const pts = Object.values(state.ptrs2d || {});
+    if (pts.length < 2) state.pinch2d = null;
+    if (pts.length === 1) {
+      state.drag2d = { x: pts[0].x, y: pts[0].y, px: state.pan2dX, py: state.pan2dY };
+    } else if (pts.length === 0) {
+      state.drag2d = null;
+    }
+  };
+  svg.onpointerup = end2dPtr;
+  svg.onpointercancel = () => { state.ptrs2d = {}; state.pinch2d = null; state.drag2d = null; };
 }
 
 function closeInline2dEditor() {

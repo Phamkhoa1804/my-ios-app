@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mang-cap-lab-v30';
+const CACHE_NAME = 'mang-cap-lab-v31';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './app-icon.svg', './apple-touch-icon.png', './logo_kr_khoareal_led.svg'];
 
 self.addEventListener('install', event => {
