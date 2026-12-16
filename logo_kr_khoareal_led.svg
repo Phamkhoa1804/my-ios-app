@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <title>KR - KhoaReal Logo (LED Backlit Glow)</title>
+  <defs>
+    <!-- Satin glossy gradients for 3D acrylic/metal sign finish -->
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9442"/>
+      <stop offset="50%" stop-color="#EE762C"/>
+      <stop offset="100%" stop-color="#D95E18"/>
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4D5158"/>
+      <stop offset="55%" stop-color="#3A3D42"/>
+      <stop offset="100%" stop-color="#282A2E"/>
+    </linearGradient>
+
+    <!-- Warm LED Backlit Halo + 3D Wall Shadow Filter for KR Icon -->
+    <filter id="ledGlowIcon" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <!-- Wide soft ambient warm LED glow -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="24" result="blurWide"/>
+      <feFlood flood-color="#FF8826" flood-opacity="0.72" result="colorWide"/>
+      <feComposite in="colorWide" in2="blurWide" operator="in" result="glowWide"/>
+
+      <!-- Tight bright inner LED halo -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blurTight"/>
+      <feFlood flood-color="#FFB85C" flood-opacity="0.88" result="colorTight"/>
+      <feComposite in="colorTight" in2="blurTight" operator="in" result="glowTight"/>
+
+      <!-- Subtle 3D standoff drop shadow -->
+      <feOffset in="SourceAlpha" dx="0" dy="8" result="offsetShadow"/>
+      <feGaussianBlur in="offsetShadow" stdDeviation="7" result="blurShadow"/>
+      <feFlood flood-color="#231408" flood-opacity="0.32" result="colorShadow"/>
+      <feComposite in="colorShadow" in2="blurShadow" operator="in" result="dropShadow"/>
+
+      <feMerge>
+        <feMergeNode in="glowWide"/>
+        <feMergeNode in="glowTight"/>
+        <feMergeNode in="dropShadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Softer Warm LED Backlit Filter for KHOAREAL Wordmark -->
+    <filter id="ledGlowText" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="tBlurWide"/>
+      <feFlood flood-color="#FF9436" flood-opacity="0.50" result="tColorWide"/>
+      <feComposite in="tColorWide" in2="tBlurWide" operator="in" result="tGlowWide"/>
+
+      <feOffset in="SourceAlpha" dx="0" dy="5" result="tOffset"/>
+      <feGaussianBlur in="tOffset" stdDeviation="4" result="tBlurShadow"/>
+      <feFlood flood-color="#1E140B" flood-opacity="0.28" result="tColorShadow"/>
+      <feComposite in="tColorShadow" in2="tBlurShadow" operator="in" result="tShadow"/>
+
+      <feMerge>
+        <feMergeNode in="tGlowWide"/>
+        <feMergeNode in="tShadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g id="kr-icon" filter="url(#ledGlowIcon)">
+    <path id="chevron" d="M 500.00 112.00 L 722.00 231.88 L 670.15 259.88 L 500.00 168.00 L 329.85 259.88 L 278.00 231.88 Z" fill="url(#orangeGrad)"/>
+    <path id="letter-k" d="M 258.00 264.00 L 258.00 532.00 L 310.00 560.08 L 310.00 488.00 L 334.00 476.00 L 432.00 528.92 L 432.00 625.96 L 484.00 654.04 L 484.00 504.00 L 386.00 444.00 L 478.00 384.00 L 426.00 356.00 L 310.00 416.00 L 310.00 292.08 Z" fill="url(#orangeGrad)"/>
+    <path id="letter-r" d="M 742.00 264.00 L 516.00 386.04 L 516.00 654.04 L 568.00 625.96 L 568.00 417.96 L 690.00 352.08 L 690.00 396.08 L 600.00 444.68 L 600.00 492.68 L 690.00 560.08 L 742.00 532.00 L 661.38 471.53 L 742.00 428.00 Z" fill="url(#darkGrad)"/>
+  </g>
+  <g id="wordmark-khoareal" filter="url(#ledGlowText)">
+    <path d="M 155.96 774.19 L 159.70 774.19 Q 161.94 774.19 163.42 773.58 Q 164.91 772.95 165.98 771.57 L 189.65 741.63 Q 191.13 739.74 192.76 739.00 Q 194.39 738.26 196.87 738.26 L 210.62 738.26 L 181.75 773.89 Q 179.19 777.15 176.47 778.52 Q 178.43 779.23 179.99 780.51 Q 181.57 781.79 182.99 783.86 L 212.77 824.00 L 198.71 824.00 Q 195.87 824.00 194.46 823.20 Q 193.07 822.41 192.13 820.85 L 167.87 789.20 Q 166.74 787.59 165.26 786.94 Q 163.78 786.29 161.00 786.29 L 155.96 786.29 L 155.96 824.00 L 140.00 824.00 L 140.00 738.26 L 155.96 738.26 L 155.96 774.19 Z" fill="url(#darkGrad)"/>
+    <path d="M 306.41 824.00 L 290.40 824.00 L 290.40 786.53 L 250.13 786.53 L 250.13 824.00 L 234.12 824.00 L 234.12 738.26 L 250.13 738.26 L 250.13 775.13 L 290.40 775.13 L 290.40 738.26 L 306.41 738.26 L 306.41 824.00 Z" fill="url(#darkGrad)"/>
+    <path d="M 414.64 781.12 Q 414.64 790.55 411.52 798.59 Q 408.41 806.62 402.72 812.49 Q 397.03 818.37 389.02 821.67 Q 381.02 824.95 371.23 824.95 Q 361.51 824.95 353.50 821.67 Q 345.49 818.37 339.77 812.49 Q 334.04 806.62 330.89 798.59 Q 327.76 790.55 327.76 781.12 Q 327.76 771.70 330.89 763.66 Q 334.04 755.62 339.77 749.76 Q 345.49 743.89 353.50 740.61 Q 361.51 737.31 371.23 737.31 Q 377.76 737.31 383.50 738.83 Q 389.25 740.33 394.05 743.09 Q 398.86 745.83 402.68 749.78 Q 406.52 753.73 409.19 758.60 Q 411.86 763.46 413.25 769.15 Q 414.64 774.84 414.64 781.12 Z M 398.33 781.12 Q 398.33 774.08 396.42 768.48 Q 394.53 762.86 391.03 758.95 Q 387.54 755.03 382.52 752.95 Q 377.52 750.88 371.23 750.88 Q 364.93 750.88 359.93 752.95 Q 354.93 755.03 351.39 758.95 Q 347.87 762.86 345.96 768.48 Q 344.07 774.08 344.07 781.12 Q 344.07 788.18 345.96 793.79 Q 347.87 799.39 351.39 803.28 Q 354.93 807.15 359.93 809.23 Q 364.93 811.31 371.23 811.31 Q 377.52 811.31 382.52 809.23 Q 387.54 807.15 391.03 803.28 Q 394.53 799.39 396.42 793.79 Q 398.33 788.18 398.33 781.12 Z" fill="url(#darkGrad)"/>
+    <path d="M 519.65 824.00 L 507.31 824.00 Q 505.24 824.00 503.94 822.96 Q 502.64 821.92 501.97 820.39 L 495.58 802.89 L 460.06 802.89 L 453.64 820.39 Q 453.18 821.74 451.81 822.87 Q 450.46 824.00 448.44 824.00 L 435.98 824.00 L 469.73 738.26 L 485.96 738.26 L 519.65 824.00 Z M 464.15 791.63 L 491.48 791.63 L 481.05 763.11 Q 480.27 761.20 479.44 758.62 Q 478.62 756.05 477.79 753.02 Q 476.96 756.05 476.16 758.66 Q 475.36 761.25 474.58 763.22 L 464.15 791.63 Z" fill="url(#darkGrad)"/>
+    <path d="M 556.96 790.50 L 556.96 824.00 L 541.00 824.00 L 541.00 738.26 L 567.15 738.26 Q 575.88 738.26 582.12 740.07 Q 588.39 741.87 592.39 745.13 Q 596.39 748.39 598.28 752.93 Q 600.19 757.47 600.19 762.92 Q 600.19 767.26 598.91 771.11 Q 597.63 774.97 595.22 778.12 Q 592.83 781.25 589.29 783.62 Q 585.77 785.99 581.27 787.42 Q 584.29 789.12 586.50 792.33 L 607.95 824.00 L 593.54 824.00 Q 589.46 824.00 587.61 820.79 L 569.59 793.35 Q 568.58 791.79 567.35 791.14 Q 566.15 790.50 563.78 790.50 L 556.96 790.50 Z M 556.96 779.04 L 566.93 779.04 Q 571.43 779.04 574.76 777.93 Q 578.12 776.80 580.29 774.82 Q 582.46 772.82 583.51 770.09 Q 584.59 767.37 584.59 764.11 Q 584.59 757.58 580.29 754.08 Q 575.99 750.58 567.15 750.58 L 556.96 750.58 L 556.96 779.04 Z" fill="url(#darkGrad)"/>
+    <path d="M 683.40 738.26 L 683.40 750.95 L 645.31 750.95 L 645.31 774.73 L 675.32 774.73 L 675.32 786.99 L 645.31 786.99 L 645.31 811.25 L 683.40 811.25 L 683.40 824.00 L 629.30 824.00 L 629.30 738.26 L 683.40 738.26 Z" fill="url(#darkGrad)"/>
+    <path d="M 788.41 824.00 L 776.07 824.00 Q 774.00 824.00 772.70 822.96 Q 771.40 821.92 770.73 820.39 L 764.34 802.89 L 728.82 802.89 L 722.40 820.39 Q 721.94 821.74 720.57 822.87 Q 719.22 824.00 717.20 824.00 L 704.74 824.00 L 738.49 738.26 L 754.72 738.26 L 788.41 824.00 Z M 732.91 791.63 L 760.25 791.63 L 749.81 763.11 Q 749.03 761.20 748.20 758.62 Q 747.38 756.05 746.55 753.02 Q 745.72 756.05 744.92 758.66 Q 744.12 761.25 743.34 763.22 L 732.91 791.63 Z" fill="url(#darkGrad)"/>
+    <path d="M 825.72 810.84 L 860.00 810.84 L 860.00 824.00 L 809.76 824.00 L 809.76 738.26 L 825.72 738.26 L 825.72 810.84 Z" fill="url(#darkGrad)"/>
+  </g>
+</svg>

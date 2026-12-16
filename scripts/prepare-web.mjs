@@ -8,7 +8,8 @@ const assets = [
   'manifest.webmanifest',
   'service-worker.js',
   'app-icon.svg',
-  'apple-touch-icon.png'
+  'apple-touch-icon.png',
+  'logo_kr_khoareal_led.svg'
 ];
 
 await mkdir(webDir, { recursive: true });

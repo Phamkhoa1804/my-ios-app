@@ -1,5 +1,5 @@
-const CACHE_NAME = 'mang-cap-lab-v21';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './app-icon.svg', './apple-touch-icon.png'];
+const CACHE_NAME = 'mang-cap-lab-v30';
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './app-icon.svg', './apple-touch-icon.png', './logo_kr_khoareal_led.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
